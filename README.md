@@ -28,6 +28,48 @@ We are building BookMyVenue iteratively through **4 Phases**:
 - **Phase 2 & 3: Feature & Modularization:** Implementing features module by module and refining the architecture.
 - **Phase 4: Scalability:** Building a fully scalable, cloud-native solution for high traffic.
 
+## Backend API
+
+This repository includes a TypeScript Express API scaffold with TypeORM and PostgreSQL.
+
+### Stack
+
+- Express with TypeScript
+- TypeORM with PostgreSQL
+- CORS, Helmet, Morgan
+- JWT and bcrypt dependencies
+- Health endpoint at `GET /health`
+
+### Setup
+
+```bash
+npm install
+cp .env.example .env
+docker-compose up -d postgres
+npm run dev
+```
+
+The API runs on `http://localhost:4000` by default. Check service status with:
+
+```bash
+curl http://localhost:4000/health
+```
+
+If port `5432` is already used by another PostgreSQL service, run the included database on a different host port and set the same `DB_PORT` in `.env`:
+
+```bash
+DB_PORT=5433 docker-compose up -d postgres
+```
+
+### Scripts
+
+- `npm run dev` starts the API in watch mode.
+- `npm run build` compiles TypeScript to `dist`.
+- `npm start` runs the compiled API.
+- `npm run migration:generate -- src/migrations/<Name>` creates a TypeORM migration.
+- `npm run migration:run` applies pending migrations.
+- `npm run migration:revert` reverts the latest migration.
+
 ## 🤝 How to Contribute
 
 This is a collective effort, and everyone in the WeCode community shares the benefits of what we build! Whether you're a beginner or a pro, we would love your help. 
