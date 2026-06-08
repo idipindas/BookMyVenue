@@ -19,8 +19,9 @@ class AuthService {
   }
 
   async register(input: RegisterUserInput): Promise<AuthResponse> {
-    const email = this.normalizeEmail(input.email);
-    const existingUser = await this.userRepository.findOne({ where: { email } });
+    const existingUser = await this.userRepository.findOne({
+      where: { email: input.email },
+    });
 
     if (existingUser) {
       throw new Error("Email is already registered");
@@ -29,8 +30,8 @@ class AuthService {
     const passwordHash = await passwordService.hash(input.password);
 
     const user = this.userRepository.create({
-      name: input.name.trim(),
-      email,
+      name: input.name,
+      email: input.email,
       phone: input.phone ?? null,
       password: passwordHash,
       role: input.role ?? UserRole.USER,
@@ -45,8 +46,9 @@ class AuthService {
   }
 
   async login(input: LoginUserInput): Promise<AuthResponse> {
-    const email = this.normalizeEmail(input.email);
-    const user = await this.userRepository.findOne({ where: { email } });
+    const user = await this.userRepository.findOne({
+      where: { email: input.email },
+    });
 
     if (!user) {
       throw new Error("Invalid email or password");
@@ -101,10 +103,6 @@ class AuthService {
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };
-  }
-
-  private normalizeEmail(email: string) {
-    return email.trim().toLowerCase();
   }
 }
 

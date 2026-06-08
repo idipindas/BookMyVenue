@@ -24,6 +24,7 @@ const handleAuthError = (error: unknown, res: Response) => {
 class AuthController {
   async register(req: Request, res: Response) {
     try {
+      console.log("Register request body:", req.body); // Debug log
       const result = await authService.register(req.body);
 
       res.status(201).json({
@@ -52,17 +53,7 @@ class AuthController {
 
   async refreshToken(req: Request, res: Response) {
     try {
-      const refreshToken = req.body.refreshToken as string | undefined;
-
-      if (!refreshToken) {
-        res.status(400).json({
-          success: false,
-          message: "Refresh token is required",
-        });
-        return;
-      }
-
-      const result = await authService.refreshToken(refreshToken);
+      const result = await authService.refreshToken(req.body.refreshToken);
 
       res.status(200).json({
         success: true,
