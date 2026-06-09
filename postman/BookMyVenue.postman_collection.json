@@ -1,0 +1,417 @@
+{
+  "info": {
+    "_postman_id": "7c274df8-9cc1-4d09-b552-bookmyvenueapi",
+    "name": "BookMyVenue API",
+    "description": "Postman collection for the BookMyVenue Express API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "venueId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assetId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.tokens) {",
+                  "  pm.collectionVariables.set('accessToken', response.data.tokens.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.data.tokens.refreshToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test.user@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password@123\",\n  \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register as Owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.tokens) {",
+                  "  pm.collectionVariables.set('accessToken', response.data.tokens.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.data.tokens.refreshToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Venue Owner\",\n  \"email\": \"owner@example.com\",\n  \"phone\": \"9876543211\",\n  \"password\": \"Password@123\",\n  \"role\": \"OWNER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.tokens) {",
+                  "  pm.collectionVariables.set('accessToken', response.data.tokens.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.data.tokens.refreshToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test.user@example.com\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.tokens) {",
+                  "  pm.collectionVariables.set('accessToken', response.data.tokens.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', response.data.tokens.refreshToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh-token",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "refresh-token"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Venues",
+      "item": [
+        {
+          "name": "List Venues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues"],
+              "query": [
+                { "key": "page", "value": "1", "description": "Page number (default: 1)" },
+                { "key": "limit", "value": "10", "description": "Results per page, max 50 (default: 10)" },
+                { "key": "city", "value": "", "description": "Filter by city", "disabled": true },
+                { "key": "state", "value": "", "description": "Filter by state", "disabled": true },
+                { "key": "type", "value": "", "description": "Filter by type (e.g. cafe, hotel, resort)", "disabled": true },
+                { "key": "status", "value": "", "description": "Filter by status — admin only (pending, approved, rejected, inactive)", "disabled": true },
+                { "key": "minCapacity", "value": "", "description": "Filter venues where capacityMax >= minCapacity", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Venue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Venue",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.id) {",
+                  "  pm.collectionVariables.set('venueId', response.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"The Grand Ballroom\",\n  \"description\": \"A luxurious venue perfect for grand celebrations and corporate events.\",\n  \"type\": \"venue hall\",\n  \"address\": \"12 Palace Road, MG Nagar\",\n  \"city\": \"Bangalore\",\n  \"state\": \"Karnataka\",\n  \"latitude\": 12.9716,\n  \"longitude\": 77.5946,\n  \"capacityMin\": 50,\n  \"capacityMax\": 500,\n  \"pricePerHour\": 2500,\n  \"pricePerHalfDay\": 8000,\n  \"pricePerFullDay\": 15000,\n  \"amenities\": [\"Wi-Fi\", \"AC\", \"Parking\", \"Projector\", \"Catering\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Venue",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"The Grand Ballroom — Updated\",\n  \"description\": \"Updated description for the venue.\",\n  \"capacityMin\": 100,\n  \"capacityMax\": 600,\n  \"pricePerHour\": 3000,\n  \"amenities\": [\"Wi-Fi\", \"AC\", \"Parking\", \"Projector\", \"Catering\", \"Stage\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Venue Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Venue (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\",\n  \"rejectionNote\": \"The venue does not meet our minimum safety and hygiene standards. Please re-submit after addressing the issues.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Venue",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Venue Assets",
+      "item": [
+        {
+          "name": "Upload Asset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.id) {",
+                  "  pm.collectionVariables.set('assetId', response.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Image file (JPEG, PNG, or WebP — max 5 MB)"
+                },
+                {
+                  "key": "assetLocation",
+                  "value": "Main Hall",
+                  "type": "text",
+                  "description": "Label for where in the venue this image was taken (optional)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/assets",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "assets"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Asset",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/assets/{{assetId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "assets", "{{assetId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
