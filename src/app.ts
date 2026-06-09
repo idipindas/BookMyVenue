@@ -6,6 +6,7 @@ import morgan from "morgan";
 import { env } from "./config/env";
 import { authRouter } from "./routes/auth.routes";
 import { healthRouter } from "./routes/health.routes";
+import { venueRouter } from "./routes/venue.routes";
 
 export const createApp = () => {
   const app = express();
@@ -23,6 +24,7 @@ export const createApp = () => {
 
   app.use("/auth", authRouter);
   app.use("/health", healthRouter);
+  app.use("/venues", venueRouter);
 
   app.use((_req, res) => {
     res.status(404).json({
