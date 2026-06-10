@@ -9,7 +9,7 @@ export const AppDataSource = new DataSource({
   username: env.db.username,
   password: env.db.password,
   database: env.db.name,
-  synchronize: env.db.synchronize,
+  synchronize: true,
   logging: env.db.logging,
   entities: ["src/entities/**/*.ts", "dist/entities/**/*.js"],
   migrations: ["src/migrations/**/*.ts", "dist/migrations/**/*.js"],

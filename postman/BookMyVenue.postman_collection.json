@@ -30,6 +30,11 @@
       "key": "assetId",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "slotId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -407,6 +412,138 @@
               "raw": "{{baseUrl}}/venues/{{venueId}}/assets/{{assetId}}",
               "host": ["{{baseUrl}}"],
               "path": ["venues", "{{venueId}}", "assets", "{{assetId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Venue Availability",
+      "description": "Each record = one date for a venue. Slots array has 3 fixed windows: 05:00-12:00 | 12:00-17:00 | 17:00-23:00",
+      "item": [
+        {
+          "name": "List Availability (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability"],
+              "query": [
+                { "key": "from", "value": "2026-07-01", "description": "Start date YYYY-MM-DD", "disabled": true },
+                { "key": "to", "value": "2026-07-31", "description": "End date YYYY-MM-DD", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Availability — Owner View",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability/manage",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability", "manage"],
+              "query": [
+                { "key": "from", "value": "2026-07-01", "description": "Start date YYYY-MM-DD", "disabled": true },
+                { "key": "to", "value": "2026-07-31", "description": "End date YYYY-MM-DD", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Availability for a Date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (response.data && response.data.id) {",
+                  "  pm.collectionVariables.set('slotId', response.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-07-15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Availability (Bulk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"2026-07-01\",\n  \"to\": \"2026-07-31\",\n  \"daysOfWeek\": [1, 2, 3, 4, 5, 6]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability", "generate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Slots for a Date",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slots\": [\n    { \"time\": \"05:00-06:00\", \"available\": true },\n    { \"time\": \"06:00-07:00\", \"available\": true },\n    { \"time\": \"07:00-08:00\", \"available\": true },\n    { \"time\": \"08:00-09:00\", \"available\": true },\n    { \"time\": \"09:00-10:00\", \"available\": true },\n    { \"time\": \"10:00-11:00\", \"available\": true },\n    { \"time\": \"11:00-12:00\", \"available\": true },\n    { \"time\": \"12:00-13:00\", \"available\": true },\n    { \"time\": \"13:00-14:00\", \"available\": true },\n    { \"time\": \"14:00-15:00\", \"available\": true },\n    { \"time\": \"15:00-16:00\", \"available\": true },\n    { \"time\": \"16:00-17:00\", \"available\": true },\n    { \"time\": \"17:00-18:00\", \"available\": true },\n    { \"time\": \"18:00-19:00\", \"available\": true },\n    { \"time\": \"19:00-20:00\", \"available\": false },\n    { \"time\": \"20:00-21:00\", \"available\": false },\n    { \"time\": \"21:00-22:00\", \"available\": true },\n    { \"time\": \"22:00-23:00\", \"available\": true }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability/{{slotId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability", "{{slotId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Availability for a Date",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/venues/{{venueId}}/availability/{{slotId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "{{venueId}}", "availability", "{{slotId}}"]
             }
           },
           "response": []

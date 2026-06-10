@@ -11,6 +11,7 @@ import {
 
 import { User } from "./user.entity";
 import { VenueAsset } from "./venue-asset.entity";
+import { Availability } from "./availability.entity";
 
 export enum VenueType {
   BIRTHDAY_HALL = "birthday Hall",
@@ -131,9 +132,14 @@ export class Venue {
   @OneToMany(() => VenueAsset, (asset) => asset.venue, { cascade: true })
   assets!: VenueAsset[];
 
+
+  @OneToMany("Availability", "venue")
+  availability!: Availability[];
+  
   @CreateDateColumn({ name: "created_at", type: "timestamptz" })
   createdAt!: Date;
 
   @UpdateDateColumn({ name: "updated_at", type: "timestamptz" })
   updatedAt!: Date;
+  
 }

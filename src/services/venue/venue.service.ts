@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { Repository } from "typeorm";
 
 import { cloudinary } from "../../config/cloudinary";
@@ -193,11 +194,18 @@ class VenueService {
       throw new Error("Forbidden");
     }
 
-    const dataUri = `data:${input.mimetype};base64,${input.buffer.toString("base64")}`;
+    const compressed = await sharp(input.buffer)
+      .resize({ width: 1920, height: 1080, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer();
+
+    const dataUri = `data:image/webp;base64,${compressed.toString("base64")}`;
 
     const uploadResult = await cloudinary.uploader.upload(dataUri, {
       folder: `bookmyvenue/venues/${input.venueId}`,
       resource_type: "image",
+      quality: "auto",
+      fetch_format: "auto",
     });
 
     const asset = this.assetRepo.create({
