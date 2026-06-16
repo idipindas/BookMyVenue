@@ -45,3 +45,6 @@ To maintain a high standard of code, all Pull Requests must use our [standard te
 5. **Attach Screenshots** (If your PR includes UI changes).
 
 **BookMyVenue belongs to all of us. Join WeCode today and let's build something amazing together!**
+ADMIN: admin@bookmyvenue.com / Admin@123
+OWNER: owner@bookmyvenue.com / Owner@123
+USER:  user@bookmyvenue.com / User@123

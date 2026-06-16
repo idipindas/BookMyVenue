@@ -26,7 +26,5 @@ export class Availability {
   @Column('jsonb')
   slots: { time: string; available: boolean }[];
 
-  @ManyToOne('Venue', 'availability')
-  @JoinColumn({ name: 'venueId' })
-  venue: Venue;
+  
 }

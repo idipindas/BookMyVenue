@@ -69,7 +69,7 @@ export class Booking {
   @JoinColumn({ name: 'userId' })
   user: User;
 
-  @ManyToOne('Venue', 'bookings')
+  @ManyToOne('Venue', 'bookings') 
   @JoinColumn({ name: 'venueId' })
   venue: Venue;
 
