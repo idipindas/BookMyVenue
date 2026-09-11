@@ -8,14 +8,16 @@ export const AdminController = {
   },
 
   async approveVenue(req: Request, res: Response, next: NextFunction) {
-    try { res.json({ success: true, data: await AdminService.approveVenue(req.params.id) }); }
-    catch (err) { next(err); }
+    try {
+      const { venue, emailSent } = await AdminService.approveVenue(req.params.id);
+      res.json({ success: true, data: venue, emailSent });
+    } catch (err) { next(err); }
   },
 
   async rejectVenue(req: Request, res: Response, next: NextFunction) {
     try {
-      const data = await AdminService.rejectVenue(req.params.id, req.body.note ?? '');
-      res.json({ success: true, data });
+      const { venue, emailSent } = await AdminService.rejectVenue(req.params.id, req.body.note ?? '');
+      res.json({ success: true, data: venue, emailSent });
     } catch (err) { next(err); }
   },
 

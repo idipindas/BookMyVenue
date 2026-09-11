@@ -101,30 +101,38 @@ export default function AdminDashboard() {
     <div className="space-y-6">
 
       {/* ── Command Bar ─── */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-navy">Platform Control Center</h1>
-          <p className="text-xs text-muted mt-0.5 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse-dot inline-block" />
-            All systems operational
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
-            <Wifi size={13} className="text-emerald-500" />
-            <span className="text-xs font-semibold text-slate-600">Live</span>
+      <div className="relative overflow-hidden rounded-xl bg-navy text-white">
+        <img
+          src="/meeting-space/benjamin-child-GWe0dlVD9e0-unsplash.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/55" />
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 sm:p-6">
+          <div>
+            <h1 className="text-2xl font-bold text-white">Platform Control Center</h1>
+            <p className="text-sm text-white/65 mt-1 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot inline-block" />
+              Monitor listings, users, bookings, and venue approvals.
+            </p>
           </div>
-          <div className="flex items-center gap-2 bg-indigo-600 text-white rounded-xl px-3 py-2 shadow-sm shadow-indigo-200">
-            <Activity size={13} />
-            <span className="text-xs font-semibold">Admin Panel</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-3 py-2">
+              <Wifi size={13} className="text-emerald-300" />
+              <span className="text-xs font-semibold text-white/80">Live</span>
+            </div>
+            <div className="flex items-center gap-2 bg-primary text-white rounded-lg px-3 py-2 shadow-sm shadow-primary/20">
+              <Activity size={13} />
+              <span className="text-xs font-semibold">Admin Panel</span>
+            </div>
           </div>
         </div>
       </div>
 
       {/* ── Pending alert ─── */}
       {(data?.pendingVenues ?? 0) > 0 && (
-        <div className="flex items-center gap-4 bg-amber-50 border border-amber-200/80 rounded-2xl px-5 py-3.5">
-          <div className="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-4 bg-amber-50 border border-amber-200/80 rounded-xl px-5 py-3.5">
+          <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center shrink-0">
             <AlertTriangle size={14} className="text-amber-600" />
           </div>
           <p className="flex-1 text-sm font-medium text-amber-900">
@@ -139,7 +147,7 @@ export default function AdminDashboard() {
       {/* ── 4 Analytics Cards ─── */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {kpis.map((k) => (
-          <div key={k.label} className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-card transition-shadow">
+          <div key={k.label} className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm hover:shadow-card transition-shadow">
             <div className="flex items-start justify-between mb-4">
               <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center', k.iconBg)}>
                 {k.icon}
@@ -170,7 +178,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Venue Verification Queue Table ─── */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
 
         {/* Table header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-6 py-4 border-b border-slate-100">

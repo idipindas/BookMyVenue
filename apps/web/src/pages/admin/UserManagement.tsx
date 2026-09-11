@@ -71,13 +71,17 @@ export default function UserManagement() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-navy">User Management</h1>
-        <p className="text-sm text-muted mt-0.5">{users?.length ?? 0} registered accounts</p>
+      <div className="relative overflow-hidden rounded-xl bg-navy text-white">
+        <img src="/mall/andy-wang-brqQcWhP7UI-unsplash.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/55" />
+        <div className="relative p-5 sm:p-6">
+          <h1 className="text-2xl font-bold text-white">User Management</h1>
+          <p className="text-sm text-white/70 mt-1">{users?.length ?? 0} registered accounts across members, venue owners, and admins.</p>
+        </div>
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { role: Role.USER, label: 'Members', color: 'bg-slate-50 border-slate-200' },
           { role: Role.OWNER, label: 'Venue Owners', color: 'bg-blue-50 border-blue-200' },
@@ -89,7 +93,7 @@ export default function UserManagement() {
               key={item.role}
               onClick={() => setFilterRole(filterRole === item.role ? 'all' : item.role)}
               className={cn(
-                'rounded-2xl border p-4 text-left transition-all',
+                'rounded-xl border p-4 text-left transition-all',
                 item.color,
                 filterRole === item.role ? 'ring-2 ring-primary shadow-md' : 'hover:shadow-sm'
               )}
@@ -102,7 +106,7 @@ export default function UserManagement() {
       </div>
 
       {/* Filters */}
-      <div className="flex gap-3">
+      <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
           <input
@@ -110,7 +114,7 @@ export default function UserManagement() {
             placeholder="Search by name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-navy placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-navy placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
         </div>
         {filterRole !== 'all' && (
@@ -124,12 +128,12 @@ export default function UserManagement() {
       {isLoading ? (
         <div className="py-14 flex justify-center"><PageSpinner /></div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 py-14 text-center">
+        <div className="bg-white rounded-xl border border-slate-200 py-14 text-center">
           <Users size={40} className="text-slate-300 mx-auto mb-3" />
           <p className="font-semibold text-navy">No users found</p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-4 px-6 py-3 border-b border-slate-100 bg-slate-50">
             <span className="text-xs font-semibold text-muted uppercase tracking-wide">User</span>
             <span className="text-xs font-semibold text-muted uppercase tracking-wide">Role</span>

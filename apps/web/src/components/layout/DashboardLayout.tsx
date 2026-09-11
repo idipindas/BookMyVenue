@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarDays, Building2, BarChart3, Users,
@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '@/store/auth.store';
 import { useLogout } from '@/hooks/useAuth';
+import { useNotifications, useMarkAllRead, timeAgo } from '@/hooks/useNotifications';
 import { Role } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -213,9 +214,23 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
 export function DashboardLayout() {
   const [open, setOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const notifRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { user } = useAuthStore();
   const title = pageTitles[location.pathname] ?? 'Dashboard';
+  const { notifications, unreadCount } = useNotifications();
+  const { mutate: markAllRead } = useMarkAllRead();
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
+        setNotifOpen(false);
+      }
+    }
+    if (notifOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [notifOpen]);
 
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
@@ -254,10 +269,65 @@ export function DashboardLayout() {
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Notifications bell */}
-            <button className="relative w-9 h-9 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors">
-              <Bell size={17} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full" />
-            </button>
+            <div ref={notifRef} className="relative">
+              <button
+                onClick={() => setNotifOpen((v) => !v)}
+                className="relative w-9 h-9 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-500 hover:text-navy transition-colors"
+              >
+                <Bell size={17} />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 min-w-[14px] h-[14px] flex items-center justify-center bg-primary text-white text-[9px] font-bold rounded-full px-0.5 leading-none">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 top-11 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+                    <span className="text-sm font-semibold text-navy">Notifications</span>
+                    {unreadCount > 0 && (
+                      <button
+                        onClick={() => markAllRead()}
+                        className="text-xs text-primary hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+
+                  {notifications.length === 0 ? (
+                    <div className="px-4 py-8 text-center text-sm text-muted">
+                      No notifications yet
+                    </div>
+                  ) : (
+                    <ul className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                      {notifications.slice(0, 5).map((n) => (
+                        <li
+                          key={n.id}
+                          className={cn(
+                            'flex gap-3 px-4 py-3',
+                            !n.isRead && 'bg-primary/5'
+                          )}
+                        >
+                          {!n.isRead && (
+                            <span className="mt-1.5 shrink-0 w-2 h-2 rounded-full bg-primary" />
+                          )}
+                          {n.isRead && <span className="mt-1.5 shrink-0 w-2 h-2" />}
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-navy leading-snug truncate">
+                              {n.title}
+                            </p>
+                            <p className="text-xs text-muted mt-0.5 line-clamp-2">{n.message}</p>
+                            <p className="text-[10px] text-slate-400 mt-1">{timeAgo(n.createdAt)}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
 
             {/* Avatar */}
             <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">

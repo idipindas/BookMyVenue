@@ -2,7 +2,7 @@ import multer from 'multer';
 import { AppError } from '../lib/errors';
 
 const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp'];
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
 
 function imageFilter(_req: Express.Request, file: Express.Multer.File, cb: multer.FileFilterCallback) {
   if (ALLOWED_MIME.includes(file.mimetype)) {

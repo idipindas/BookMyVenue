@@ -4,6 +4,9 @@ import { User } from '../../entities/User.entity';
 import { Booking } from '../../entities/Booking.entity';
 import { Payment, PaymentStatus } from '../../entities/Payment.entity';
 import { AppError } from '../../lib/errors';
+import { logger } from '../../lib/logger';
+import { NotificationsService } from '../notifications/notifications.service';
+import { sendMail, venueApprovedEmailHtml, venueRejectedEmailHtml } from '../../lib/mailer';
 
 const venueRepo = () => AppDataSource.getRepository(Venue);
 const userRepo = () => AppDataSource.getRepository(User);
@@ -20,19 +23,57 @@ export const AdminService = {
   },
 
   async approveVenue(id: string) {
-    const venue = await venueRepo().findOne({ where: { id } });
+    const venue = await venueRepo().findOne({ where: { id }, relations: ['owner'] });
     if (!venue) throw new AppError('VENUE_NOT_FOUND', 'Venue not found.', 404);
     venue.status = VenueStatus.APPROVED;
     venue.rejectedNote = null as unknown as string;
-    return venueRepo().save(venue);
+    const saved = await venueRepo().save(venue);
+
+    let emailSent = false;
+    try {
+      await NotificationsService.create(
+        venue.ownerId,
+        'Venue Approved',
+        `Your venue "${venue.name}" has been approved and is now live on BookMyVenue.`,
+      );
+      await sendMail({
+        to: venue.owner.email,
+        subject: `Your venue "${venue.name}" has been approved`,
+        html: venueApprovedEmailHtml(venue.owner.name, venue.name),
+      });
+      emailSent = true;
+    } catch (err) {
+      logger.error({ err, venueId: id, ownerEmail: venue.owner.email }, 'Failed to send venue approval email');
+    }
+
+    return { venue: saved, emailSent };
   },
 
   async rejectVenue(id: string, note: string) {
-    const venue = await venueRepo().findOne({ where: { id } });
+    const venue = await venueRepo().findOne({ where: { id }, relations: ['owner'] });
     if (!venue) throw new AppError('VENUE_NOT_FOUND', 'Venue not found.', 404);
     venue.status = VenueStatus.REJECTED;
     venue.rejectedNote = note;
-    return venueRepo().save(venue);
+    const saved = await venueRepo().save(venue);
+
+    let emailSent = false;
+    try {
+      await NotificationsService.create(
+        venue.ownerId,
+        'Venue Not Approved',
+        `Your venue "${venue.name}" was not approved. Reason: ${note || 'No reason provided.'}`,
+      );
+      await sendMail({
+        to: venue.owner.email,
+        subject: `Update on your venue "${venue.name}"`,
+        html: venueRejectedEmailHtml(venue.owner.name, venue.name, note),
+      });
+      emailSent = true;
+    } catch (err) {
+      logger.error({ err, venueId: id, ownerEmail: venue.owner.email }, 'Failed to send venue rejection email');
+    }
+
+    return { venue: saved, emailSent };
   },
 
   async getAllVenues(page = 1, limit = 20) {

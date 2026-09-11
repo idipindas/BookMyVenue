@@ -12,6 +12,7 @@ export class SlotDto {
   available: boolean;
 }
 
+
 export class SetAvailabilityDto {
   @IsDateString()
   date: string;

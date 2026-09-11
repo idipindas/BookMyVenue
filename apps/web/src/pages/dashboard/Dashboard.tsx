@@ -18,7 +18,7 @@ function StatCard({
   color: string; trend?: string;
 }) {
   return (
-    <div className={`rounded-2xl p-5 flex flex-col gap-3 ${color}`}>
+    <div className={`rounded-xl p-5 flex flex-col gap-3 ${color}`}>
       <div className="flex items-start justify-between">
         <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
           {icon}
@@ -51,17 +51,19 @@ export default function Dashboard() {
   const greeting = greetingHour < 12 ? 'Good morning' : greetingHour < 17 ? 'Good afternoon' : 'Good evening';
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       {/* Welcome banner */}
-      <div className="bg-teal-gradient rounded-2xl p-6 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white translate-x-16 -translate-y-16" />
-          <div className="absolute bottom-0 left-1/2 w-48 h-48 rounded-full bg-white translate-y-16" />
-        </div>
-        <div className="relative">
+      <div className="relative overflow-hidden rounded-xl bg-navy text-white">
+        <img
+          src="/cafe/daan-evers-tKN1WXrzQ3s-unsplash.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/35" />
+        <div className="relative max-w-xl p-6 sm:p-8">
           <p className="text-white/70 text-sm mb-1">{greeting},</p>
-          <h1 className="font-display text-3xl font-semibold mb-3">{user?.name.split(' ')[0]}!</h1>
-          <p className="text-white/70 text-sm mb-5">Ready to book your next venue?</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold mb-3">{user?.name.split(' ')[0]}!</h1>
+          <p className="text-white/75 text-sm mb-5">Plan faster with your bookings, payments, and venue choices in one place.</p>
           <Link to="/venues">
             <Button variant="accent" size="sm" className="gap-2 shadow-lg">
               <MapPin size={14} /> Explore Venues

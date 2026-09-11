@@ -36,11 +36,11 @@ export function VenueFilter({ filters, onChange }: VenueFilterProps) {
   const FilterContent = () => (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-navy flex items-center gap-2">
+        <h3 className="flex items-center gap-2 font-black text-[#171412]">
           <SlidersHorizontal size={16} /> Filters
         </h3>
         {hasActiveFilters && (
-          <button onClick={reset} className="text-xs text-primary hover:underline flex items-center gap-1">
+          <button onClick={reset} className="flex items-center gap-1 text-xs font-bold text-[#A06422] hover:underline">
             <X size={12} /> Clear all
           </button>
         )}
@@ -61,7 +61,7 @@ export function VenueFilter({ filters, onChange }: VenueFilterProps) {
       />
 
       <div>
-        <p className="text-sm font-medium text-navy mb-2">Capacity</p>
+        <p className="mb-2 text-sm font-bold text-[#171412]">Capacity</p>
         <div className="flex gap-2">
           <Input
             placeholder="Min"
@@ -79,7 +79,7 @@ export function VenueFilter({ filters, onChange }: VenueFilterProps) {
       </div>
 
       <div>
-        <p className="text-sm font-medium text-navy mb-2">Price per Hour (₹)</p>
+        <p className="mb-2 text-sm font-bold text-[#171412]">Price per Hour (Rs.)</p>
         <div className="flex gap-2">
           <Input
             placeholder="Min"
@@ -124,8 +124,8 @@ export function VenueFilter({ filters, onChange }: VenueFilterProps) {
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-navy/50" onClick={() => setMobileOpen(false)} />
-          <div className="absolute right-0 top-0 bottom-0 w-72 bg-white shadow-float p-5 overflow-y-auto scrollbar-thin animate-slide-in-right">
+          <div className="absolute inset-0 bg-[#171412]/55" onClick={() => setMobileOpen(false)} />
+          <div className="absolute bottom-0 left-0 right-0 max-h-[86vh] overflow-y-auto rounded-t-xl bg-white p-5 shadow-float scrollbar-thin animate-slide-in-right sm:left-auto sm:top-0 sm:w-80 sm:rounded-none">
             <FilterContent />
             <Button fullWidth className="mt-6" onClick={() => setMobileOpen(false)}>
               Apply Filters
@@ -136,7 +136,7 @@ export function VenueFilter({ filters, onChange }: VenueFilterProps) {
 
       {/* Desktop sidebar */}
       <div className={cn('hidden lg:block w-60 shrink-0')}>
-        <div className="sticky top-24 bg-white rounded-2xl shadow-card p-5">
+        <div className="sticky top-24 rounded-xl border border-[#E8DDD0] bg-white p-5 shadow-sm">
           <FilterContent />
         </div>
       </div>

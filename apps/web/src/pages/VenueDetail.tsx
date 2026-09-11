@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { PageSpinner } from '@/components/ui/Spinner';
 import { VenueStatusBadge } from '@/components/ui/Badge';
-import { formatCurrency, getVenuePlaceholderGradient } from '@/lib/utils';
+import { formatCurrency, getVenueImage } from '@/lib/utils';
 import { VENUE_TYPE_LABELS } from '@/types';
 import { useAuthStore } from '@/store/auth.store';
 import { cn } from '@/lib/utils';
@@ -31,7 +31,7 @@ export default function VenueDetail() {
     </div>
   );
 
-  const gradient = getVenuePlaceholderGradient(venue.name);
+  const fallbackImage = getVenueImage(venue.type, venue.name);
   const availableSlots = availability?.slots.filter((s) => s.available).length ?? 0;
 
   const handleBook = () => {
@@ -43,7 +43,7 @@ export default function VenueDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-16">
+    <div className="min-h-screen bg-[#F7F3EE] pt-16">
       {/* Breadcrumb */}
       <div className="bg-white border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center gap-2 text-sm text-muted">
@@ -60,21 +60,13 @@ export default function VenueDetail() {
           {/* Left: main content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Gallery */}
-            <div className="rounded-2xl overflow-hidden bg-white shadow-card">
+            <div className="overflow-hidden rounded-xl border border-[#E8DDD0] bg-white shadow-sm">
               <div className="aspect-[16/9] relative">
-                {venue.photos.length > 0 ? (
-                  <img
-                    src={venue.photos[photoIndex].url}
-                    alt={venue.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className={cn('w-full h-full bg-gradient-to-br flex items-center justify-center', gradient)}>
-                    <span className="font-display text-8xl text-white/60 font-semibold">
-                      {venue.name.charAt(0)}
-                    </span>
-                  </div>
-                )}
+                <img
+                  src={venue.photos.length > 0 ? venue.photos[photoIndex].url : fallbackImage}
+                  alt={venue.name}
+                  className="w-full h-full object-cover"
+                />
                 <div className="absolute top-4 right-4">
                   <VenueStatusBadge status={venue.status} />
                 </div>
@@ -98,13 +90,13 @@ export default function VenueDetail() {
             </div>
 
             {/* Venue info */}
-            <div className="bg-white rounded-2xl shadow-card p-6">
+            <div className="rounded-xl border border-[#E8DDD0] bg-white p-6 shadow-sm">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <Badge variant="accent">{VENUE_TYPE_LABELS[venue.type]}</Badge>
                   </div>
-                  <h1 className="font-display text-3xl font-semibold text-navy">{venue.name}</h1>
+                  <h1 className="font-sans text-3xl font-black tracking-normal text-[#171412]">{venue.name}</h1>
                   <div className="flex items-center gap-1.5 text-muted text-sm mt-1">
                     <MapPin size={14} /> {venue.address}, {venue.city}, Kerala
                   </div>
@@ -119,7 +111,7 @@ export default function VenueDetail() {
               <p className="text-slate-600 leading-relaxed">{venue.description}</p>
 
               {/* Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-border">
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#F0E6DC] pt-6 sm:grid-cols-4">
                 <Stat label="Capacity" value={`${venue.capacityMin}–${venue.capacityMax}`} icon={<Users size={16} />} />
                 {venue.pricePerHour && <Stat label="Per Hour" value={formatCurrency(venue.pricePerHour)} icon={<Clock size={16} />} />}
                 {venue.priceHalfDay && <Stat label="Half Day" value={formatCurrency(venue.priceHalfDay)} icon={<Calendar size={16} />} />}
@@ -129,12 +121,12 @@ export default function VenueDetail() {
 
             {/* Amenities */}
             {venue.amenities.length > 0 && (
-              <div className="bg-white rounded-2xl shadow-card p-6">
-                <h2 className="font-display text-xl font-semibold text-navy mb-4">Amenities</h2>
+              <div className="rounded-xl border border-[#E8DDD0] bg-white p-6 shadow-sm">
+                <h2 className="mb-4 font-sans text-xl font-black tracking-normal text-[#171412]">Amenities</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {venue.amenities.map((a) => (
                     <div key={a} className="flex items-center gap-2 text-sm text-slate-700">
-                      <div className="w-5 h-5 bg-primary-light rounded-full flex items-center justify-center shrink-0">
+                      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#F7E5C5]">
                         <Check size={11} className="text-primary" />
                       </div>
                       {a}
@@ -147,8 +139,8 @@ export default function VenueDetail() {
 
           {/* Right: booking panel */}
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl shadow-card p-6 sticky top-24">
-              <h2 className="font-display text-xl font-semibold text-navy mb-4">Check Availability</h2>
+            <div className="sticky top-24 rounded-xl border border-[#E8DDD0] bg-white p-6 shadow-sm">
+              <h2 className="mb-4 font-sans text-xl font-black tracking-normal text-[#171412]">Check Availability</h2>
 
               <div className="space-y-3 mb-6">
                 <label className="text-sm font-medium text-navy">Select a date</label>
@@ -157,12 +149,12 @@ export default function VenueDetail() {
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   min={new Date().toISOString().split('T')[0]}
-                  className="w-full h-10 rounded-xl border border-border px-3 text-sm text-navy focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="h-10 w-full rounded-lg border border-[#E8DDD0] px-3 text-sm text-navy focus:border-[#A06422] focus:outline-none focus:ring-2 focus:ring-[#D89D45]/20"
                 />
               </div>
 
               {selectedDate && availability && (
-                <div className="mb-4 p-3 bg-slate-50 rounded-xl text-sm text-slate-600">
+                <div className="mb-4 rounded-lg bg-[#F7F3EE] p-3 text-sm text-slate-600">
                   {availableSlots > 0 ? (
                     <span className="text-success font-medium">✓ {availableSlots} slots available on this date</span>
                   ) : (
@@ -192,7 +184,7 @@ function Stat({ label, value, icon }: { label: string; value: string; icon: Reac
   return (
     <div className="text-center">
       <div className="flex items-center justify-center gap-1 text-muted mb-1 text-xs">{icon}{label}</div>
-      <p className="font-semibold text-navy text-sm">{value}</p>
+      <p className="text-sm font-black text-[#171412]">{value}</p>
     </div>
   );
 }

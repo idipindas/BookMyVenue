@@ -57,15 +57,19 @@ export default function AdminAnalytics() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-navy">Platform Analytics</h1>
-        <p className="text-sm text-muted mt-0.5">Complete overview of BookMyVenue's performance.</p>
+      <div className="relative overflow-hidden rounded-xl bg-navy text-white">
+        <img src="/resorts/paolo-nicolello-2gOxKj594nM-unsplash.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-24" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/50" />
+        <div className="relative p-5 sm:p-6">
+          <h1 className="text-2xl font-bold text-white">Platform Analytics</h1>
+          <p className="text-sm text-white/70 mt-1">Complete overview of BookMyVenue revenue, booking health, and venue performance.</p>
+        </div>
       </div>
 
       {/* KPIs */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {stats.map((s) => (
-          <div key={s.label} className={`bg-gradient-to-br ${s.gradient} rounded-2xl p-5 text-white`}>
+          <div key={s.label} className={`bg-gradient-to-br ${s.gradient} rounded-xl p-5 text-white`}>
             <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-4">
               {s.icon}
             </div>
@@ -78,7 +82,7 @@ export default function AdminAnalytics() {
       {/* Revenue chart + type breakdown */}
       <div className="grid lg:grid-cols-3 gap-5">
         {/* Monthly revenue — 2/3 */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="font-semibold text-navy">Monthly Revenue</h2>
@@ -122,7 +126,7 @@ export default function AdminAnalytics() {
         </div>
 
         {/* Revenue by type — 1/3 */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <h2 className="font-semibold text-navy mb-5">By Venue Type</h2>
           {data?.revenueByType?.length ? (
             <div className="space-y-4">
@@ -151,7 +155,7 @@ export default function AdminAnalytics() {
       </div>
 
       {/* Booking health full row */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
         <h2 className="font-semibold text-navy mb-5">Platform Booking Health</h2>
         <div className="grid sm:grid-cols-3 gap-5">
           {[

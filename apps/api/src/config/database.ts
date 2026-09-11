@@ -13,7 +13,7 @@ export const AppDataSource = new DataSource({
   type: 'postgres',
   url: config.DATABASE_URL,
   synchronize: true,
-  logging: config.NODE_ENV === 'development',
+  logging: config.NODE_ENV === 'flase',
   entities: [User, Venue, VenuePhoto, Availability, Booking, Payment, Notification],
   migrations: ['src/migrations/*.ts'],
   subscribers: [],
